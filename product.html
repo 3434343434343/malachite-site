@@ -4,8 +4,10 @@
 <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Malachite – sample packs</title>
-<meta name="description" content="Serum 2 presets, audio samples and loops for electronic music producers.">
+<title>Malachite product | Malachite</title>
+<meta name="description" content="Explore electronic music sound packs from Malachite, including Serum 2 presets, samples, loops and wavetables.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://malachitesamples.uk/">
 <link rel="icon" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Malachite – sample packs">
@@ -42,6 +44,9 @@ if(!p){
   root.innerHTML='<a class="back" href="index.html#shop">← Back to the shop</a><p style="padding-bottom:5rem">We couldn\'t find that pack.</p>';
 }else{
   document.title=p.name+' – Malachite';
+  const pageUrl='https://malachitesamples.uk/product-'+slug(p)+'.html';
+  document.querySelector('meta[name=description]').content=(p.about||p.desc||'').replace(/\s+/g,' ').slice(0,155);
+  document.querySelector('link[rel=canonical]').href=pageUrl;
   const sl=slug(p), names=p.previews||[];
   root.innerHTML=`<a class="back" href="index.html#shop">← Back to the shop</a>
   <div class="pdp">
