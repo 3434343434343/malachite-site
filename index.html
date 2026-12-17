@@ -65,10 +65,13 @@
     </div>
   </section>
 
-  <!-- MUSIC SECTION: tracks are listed in the TRACKS array in the script; audio files go in the audio/ folder -->
+  <!-- MUSIC SECTION: tracks are listed in tracks.js; audio files go in the audio/ folder -->
   <section id="music">
     <div class="wrap">
-      <h2>Made with our packs</h2>
+      <div class="music-head">
+        <h2>Made with our packs</h2>
+        <a class="btn" href="music.html">View more</a>
+      </div>
       <div id="tracks"></div>
     </div>
   </section>
@@ -91,18 +94,9 @@
 <footer><div class="wrap">© Malachite · <a data-email></a></div></footer>
 
 <script src="products.js"></script>
+<script src="tracks.js"></script>
 <script src="site.js"></script>
 <script>
-/* ---- MUSIC SECTION ----
-   Put your MP3s in the  audio  folder, named exactly as src below.
-   The player appears automatically once the file is there (see audio/README.txt).
-   title = track name | pack = pack it was made with | img = cover (assets/mal-XX.webp) */
-const TRACKS=[
-  {title:'Track one',  pack:'Verdigris', img:'12', src:'audio/track-1.mp3'},
-  {title:'Track two',  pack:'Verdigris', img:'14', src:'audio/track-2.mp3'},
-  {title:'Track three',pack:'Verdigris', img:'08', src:'audio/track-3.mp3'}
-];
-
 /* Clicking the image or name opens that pack's page */
 const card=p=>{const u='product.html?id='+encodeURIComponent(p.id);return `<article class="card"><a href="${u}" aria-label="View ${esc(p.name)}"><img src="assets/mal-${p.img}.webp" alt="" loading="lazy"></a><div class="body">
   ${p.isNew?'<span class="tag">New</span>':''}<h3><a href="${u}">${esc(p.name)}</a></h3><p>${esc(p.desc)}</p>${p.meta?`<span class="meta">${esc(p.meta)}</span>`:''}${p.has?`<ul class="chips">${p.has.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}${p.demo?`<audio class="demo" controls preload="metadata" src="${p.demo}"></audio>`:''}
@@ -111,8 +105,8 @@ const card=p=>{const u='product.html?id='+encodeURIComponent(p.id);return `<arti
 /* Rendered once (not on every tab click) so Payhip's buy buttons stay wired up */
 $('#spotlight').innerHTML=PRODUCTS.filter(p=>p.isNew).map(card).join('');
 Object.keys(CATEGORIES).forEach(c=>$('#panel-'+c).innerHTML=PRODUCTS.filter(p=>p.cat===c).map(card).join(''));
-$('#tracks').innerHTML=TRACKS.map(t=>`<div class="track"><img src="assets/mal-${t.img}.webp" alt="" loading="lazy">
-  <div><h3>${esc(t.title)}</h3><p>Made with ${esc(t.pack)}</p></div><audio controls preload="metadata" data-soon src="${t.src}"></audio></div>`).join('');
+const shown=TRACKS.filter(t=>t.featured).slice(0,3);
+$('#tracks').innerHTML=(shown.length?shown:TRACKS.slice(0,3)).map(trackRow).join('');
 audioFallbacks(); fillEmails(); $('#storeLink').href=STORE_URL;
 
 document.querySelector('.tabs').addEventListener('click',e=>{

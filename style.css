@@ -123,3 +123,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mute);font-si
 /* 'buying multiple packs' strip */
 .multi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid var(--line)}
 .multi p{margin:0;color:var(--mute);max-width:52ch}
+
+/* music */
+.music-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.music-head h2{margin:0}
+.track>a{display:block;line-height:0}
+.track h3 a{text-decoration:none}
+.track h3 a:hover,.track p a:hover{color:var(--glow)}
+.track p a{color:var(--pale)}
+.page-title{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:.6rem}
+.page-intro{color:var(--mute);margin-bottom:2rem}
+.pdp .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.pdp audio{margin-top:1.2rem}
+.pdp .about a{color:var(--pale)}

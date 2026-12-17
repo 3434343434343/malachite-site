@@ -17,3 +17,12 @@ function fillEmails(){document.querySelectorAll('[data-email]').forEach(a=>{a.hr
 function audioFallbacks(){document.querySelectorAll('audio').forEach(a=>a.addEventListener('error',()=>{
   if('soon' in a.dataset){const m=document.createElement('span');m.className='soon';m.textContent='Preview coming soon';a.replaceWith(m)}else a.remove()
 }))}
+
+/* ---- Music helpers (tracks.js must be loaded first) ---- */
+const trackUrl=t=>'track.html?id='+encodeURIComponent(t.id);
+const trackImg=t=>t.cover||`assets/mal-${t.img}.webp`;
+const findPack=name=>PRODUCTS.find(x=>x.name.toLowerCase()===String(name).toLowerCase());
+const packLink=name=>{const p=findPack(name);return p?`<a href="product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a>`:esc(name)};
+const madeWith=t=>(t.packs||[]).map(packLink).join(', ');
+const trackRow=t=>`<div class="track"><a href="${trackUrl(t)}" aria-label="Open ${esc(t.title)}"><img src="${esc(trackImg(t))}" alt="" loading="lazy"></a>
+  <div><h3><a href="${trackUrl(t)}">${esc(t.title)}</a></h3><p>Made with ${madeWith(t)}</p></div><audio controls preload="metadata" data-soon src="${esc(t.src)}"></audio></div>`;
