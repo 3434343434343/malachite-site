@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type="text/javascript" src="https://payhip.com/payhip.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malachite – sample packs</title>
+<meta name="description" content="Serum 2 presets, audio samples and loops for electronic music producers.">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Malachite – sample packs">
+<meta property="og:description" content="Serum 2 presets, audio samples and loops for electronic music producers.">
+<meta property="og:image" content="https://malachitesamples.uk/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Malachite</a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a><a href="#music">Music</a><a href="#support">Support</a>
+      <a class="btn" href="https://payhip.com/MalachiteSamplesUK/users/login">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Shards of sound.</h1>
+        <p>Serum 2 presets, audio samples and loops for producers. New: Verdigris, 101 presets.</p>
+        <a class="btn solid" href="#shop">Browse the shop</a>
+      </div>
+      <img src="assets/hero.webp" srcset="assets/hero-800.webp 800w, assets/hero.webp 1400w" sizes="(max-width:800px) 420px, 570px" alt="A cluster of jagged green malachite shards glowing in the dark" width="1400" height="1387">
+    </div>
+  </section>
+
+  <section style="padding-top:2rem">
+    <div class="wrap">
+      <h2>New</h2>
+      <div class="spot" id="spotlight"></div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Shop</h2>
+      <div class="tabs" role="tablist" aria-label="Product type">
+        <button role="tab" aria-selected="true" data-cat="serum">Serum</button>
+        <button role="tab" aria-selected="false" data-cat="samples">Audio samples</button>
+        <button role="tab" aria-selected="false" data-cat="loops">Loops</button>
+        <button role="tab" aria-selected="false" data-cat="wavetables">Wavetables</button>
+      </div>
+      <div class="grid" id="panel-serum" role="tabpanel"></div>
+      <div class="grid" id="panel-samples" role="tabpanel" hidden></div>
+      <div class="grid" id="panel-loops" role="tabpanel" hidden></div>
+      <div class="grid" id="panel-wavetables" role="tabpanel" hidden></div>
+      <div class="multi">
+        <p>Buying more than one pack? Add them to your cart in our Payhip store and check out in one go.</p>
+        <a class="btn" id="storeLink" href="https://payhip.com/MalachiteSamplesUK" target="_blank" rel="noopener">Go to the store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC SECTION: tracks are listed in the TRACKS array in the script; audio files go in the audio/ folder -->
+  <section id="music">
+    <div class="wrap">
+      <h2>Made with our packs</h2>
+      <div id="tracks"></div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <h2>Support</h2>
+      <div class="faq">
+        <details><summary>How do downloads work?</summary><p>After you buy, you are emailed a receipt with a download page link, and your packs also appear when you log in to your account. Each pack can be downloaded 3 times, so save the files somewhere safe.</p></details>
+        <details><summary>I can't find my download</summary><p>Check your spam folder for the receipt email, or log in to your account from the Account link above. If it still isn't there, email <a data-email></a> with the address you bought with.</p></details>
+        <details><summary>What if I've used all 3 downloads?</summary><p>Email <a data-email></a> with your order details. If you've used all 3 downloads we can't give you more, unless there was a fault or another valid problem with the downloads. Please save your files somewhere safe after downloading.</p></details>
+        <details><summary>What do I need to use the Serum packs?</summary><p>Our Serum packs are made for Serum 2. Download the ZIP, unzip it, and load the presets from Serum's preset browser.</p></details>
+        <details><summary>Can I use the sounds in my music?</summary><p>Yes. Everything is royalty free in your own productions, including commercial releases. You can't resell, share or redistribute the sounds or presets, on their own or in other packs, even edited.</p></details>
+        <details><summary>What is your refund policy?</summary><p>Digital downloads can't be returned, so all sales are final once downloaded. If a file is faulty or isn't as described, email <a data-email></a> and we'll fix it or refund you.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Malachite · <a data-email></a></div></footer>
+
+<script src="products.js"></script>
+<script src="site.js"></script>
+<script>
+/* ---- MUSIC SECTION ----
+   Put your MP3s in the  audio  folder, named exactly as src below.
+   The player appears automatically once the file is there (see audio/README.txt).
+   title = track name | pack = pack it was made with | img = cover (assets/mal-XX.webp) */
+const TRACKS=[
+  {title:'Track one',  pack:'Verdigris', img:'12', src:'audio/track-1.mp3'},
+  {title:'Track two',  pack:'Verdigris', img:'14', src:'audio/track-2.mp3'},
+  {title:'Track three',pack:'Verdigris', img:'08', src:'audio/track-3.mp3'}
+];
+
+/* Clicking the image or name opens that pack's page */
+const card=p=>{const u='product.html?id='+encodeURIComponent(p.id);return `<article class="card"><a href="${u}" aria-label="View ${esc(p.name)}"><img src="assets/mal-${p.img}.webp" alt="" loading="lazy"></a><div class="body">
+  ${p.isNew?'<span class="tag">New</span>':''}<h3><a href="${u}">${esc(p.name)}</a></h3><p>${esc(p.desc)}</p>${p.meta?`<span class="meta">${esc(p.meta)}</span>`:''}${p.has?`<ul class="chips">${p.has.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}${p.demo?`<audio class="demo" controls preload="metadata" src="${p.demo}"></audio>`:''}
+  <div class="row"><span class="price">${p.payhip?p.price:''}</span>${buy(p)}</div></div></article>`};
+
+/* Rendered once (not on every tab click) so Payhip's buy buttons stay wired up */
+$('#spotlight').innerHTML=PRODUCTS.filter(p=>p.isNew).map(card).join('');
+Object.keys(CATEGORIES).forEach(c=>$('#panel-'+c).innerHTML=PRODUCTS.filter(p=>p.cat===c).map(card).join(''));
+$('#tracks').innerHTML=TRACKS.map(t=>`<div class="track"><img src="assets/mal-${t.img}.webp" alt="" loading="lazy">
+  <div><h3>${esc(t.title)}</h3><p>Made with ${esc(t.pack)}</p></div><audio controls preload="metadata" data-soon src="${t.src}"></audio></div>`).join('');
+audioFallbacks(); fillEmails(); $('#storeLink').href=STORE_URL;
+
+document.querySelector('.tabs').addEventListener('click',e=>{
+  const tab=e.target.closest('[role=tab]'); if(!tab)return;
+  document.querySelectorAll('[role=tab]').forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);$('#panel-'+t.dataset.cat).hidden=!on});
+});
+</script>
+</body>
+</html>
