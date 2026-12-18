@@ -178,3 +178,23 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mute);font-si
 @media(max-height:480px) and (orientation:landscape){
   header{position:static}
 }
+
+/* reviews */
+.previews:has(+.reviews){padding-bottom:3rem}
+.reviews{padding:0 0 5.5rem}
+.rv-note{color:var(--mute);margin:-.6rem 0 1.4rem}
+.rv-empty{color:var(--mute)}
+.review{margin:0 0 1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-left:3px solid var(--mid)}
+.review p{margin:0 0 .6rem;max-width:62ch}
+.review footer{color:var(--mute);font-size:.9rem}
+.rv-write{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.rv-write p{color:var(--mute);max-width:56ch;margin-bottom:1rem}
+
+/* music submissions */
+.submit{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.submit p,.submit li{color:var(--mute);max-width:60ch}
+.submit ul{padding-left:1.2rem;margin:0 0 1rem}
+.submit .fine{font-size:.85rem;margin:1.2rem 0}
+.submit .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.submit p{margin-bottom:.8rem}
+.rv-write .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}

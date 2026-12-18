@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
 <meta charset="utf-8">
@@ -7,7 +7,10 @@
 <title>Track – Malachite</title>
 <meta name="description" content="Music made using Malachite sound packs.">
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Malachite – sample packs">
 <meta property="og:description" content="Serum 2 presets, audio samples and loops for electronic music producers.">
@@ -57,7 +60,7 @@ if(!t){
       <audio controls preload="metadata" data-soon src="${esc(t.src)}" style="width:100%"></audio>
       <div class="actions">
         ${links.map(l=>`<a class="btn solid" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||'Listen')}</a>`).join('')}
-        ${packs.map(p=>`<a class="btn" href="product.html?id=${encodeURIComponent(p.id)}">Get ${esc(p.name)}</a>`).join('')}
+        ${packs.map(p=>`<a class="btn" href="${productUrl(p)}">Get ${esc(p.name)}</a>`).join('')}
       </div>
     </div>
   </div>

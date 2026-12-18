@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
 <meta charset="utf-8">
@@ -14,17 +14,42 @@
 <meta property="og:url" content="https://malachitesamples.uk/">
 <meta property="og:image" content="https://malachitesamples.uk/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{
-  "@context":"https://schema.org",
-  "@type":"Organization",
-  "name":"Malachite",
-  "url":"https://malachitesamples.uk/",
-  "logo":"https://malachitesamples.uk/assets/og-image.jpg",
-  "email":"support@malachitesamples.uk",
-  "sameAs":["https://payhip.com/MalachiteSamplesUK"]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://malachitesamples.uk/#org",
+      "name": "Malachite",
+      "url": "https://malachitesamples.uk/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://malachitesamples.uk/logo.jpg",
+        "width": 512,
+        "height": 512
+      },
+      "email": "support@malachitesamples.uk",
+      "sameAs": [
+        "https://payhip.com/MalachiteSamplesUK"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://malachitesamples.uk/#website",
+      "name": "Malachite",
+      "alternateName": "Malachite Samples",
+      "url": "https://malachitesamples.uk/",
+      "publisher": {
+        "@id": "https://malachitesamples.uk/#org"
+      }
+    }
+  ]
 }</script>
 </head>
 <body>

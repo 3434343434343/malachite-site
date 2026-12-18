@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
 <meta charset="utf-8">
@@ -7,8 +7,10 @@
 <title>Malachite product | Malachite</title>
 <meta name="description" content="Explore electronic music sound packs from Malachite, including Serum 2 presets, samples, loops and wavetables.">
 <meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://malachitesamples.uk/">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Malachite – sample packs">
 <meta property="og:description" content="Serum 2 presets, audio samples and loops for electronic music producers.">
@@ -35,6 +37,7 @@
 <footer><div class="wrap">© Malachite · <a data-email></a></div></footer>
 
 <script src="products.js"></script>
+<script src="reviews.js"></script>
 <script src="site.js"></script>
 <script>
 const p=PRODUCTS.find(x=>x.id===new URLSearchParams(location.search).get('id'));
@@ -44,9 +47,6 @@ if(!p){
   root.innerHTML='<a class="back" href="index.html#shop">← Back to the shop</a><p style="padding-bottom:5rem">We couldn\'t find that pack.</p>';
 }else{
   document.title=p.name+' – Malachite';
-  const pageUrl='https://malachitesamples.uk/product-'+slug(p)+'.html';
-  document.querySelector('meta[name=description]').content=(p.about||p.desc||'').replace(/\s+/g,' ').slice(0,155);
-  document.querySelector('link[rel=canonical]').href=pageUrl;
   const sl=slug(p), names=p.previews||[];
   root.innerHTML=`<a class="back" href="index.html#shop">← Back to the shop</a>
   <div class="pdp">
@@ -64,7 +64,8 @@ if(!p){
   <section class="previews">
     <h2>Hear it</h2>
     ${Array.from({length:PREVIEW_COUNT},(_,i)=>`<div class="sample"><span class="label">${esc(names[i]||'Preview '+(i+1))}</span><audio controls preload="metadata" data-soon src="audio/samples/${sl}-${i+1}.mp3"></audio></div>`).join('')}
-  </section>`;
+  </section>${p.payhip?'<section class="reviews" id="reviews"></section>':''}`;
+  if(p.payhip)renderReviews(slug(p),p.name);
 }
 audioFallbacks(); fillEmails();
 </script>

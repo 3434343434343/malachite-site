@@ -2,6 +2,8 @@
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CONTACT_EMAIL='support@malachitesamples.uk';
 const PREVIEW_COUNT=5;
+const REVIEWS_EMAIL='reviews@malachitesamples.uk';  // where buyers send reviews
+const SUBMIT_EMAIL='music@malachitesamples.uk';    // where people send music made with the packs
 const STORE_URL='https://payhip.com/MalachiteSamplesUK'; // your Payhip store, used by the 'multiple packs' links
 const CATEGORIES={serum:'Serum',samples:'Audio samples',loops:'Loops',wavetables:'Wavetables'};
 const slug=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -27,3 +29,22 @@ const packLink=name=>{const p=findPack(name);return p?`<a href="${productUrl(p)}
 const madeWith=t=>(t.packs||[]).map(packLink).join(', ');
 const trackRow=t=>`<div class="track"><a href="${trackUrl(t)}" aria-label="Open ${esc(t.title)}"><img src="${esc(trackImg(t))}" alt="" loading="lazy"></a>
   <div><h3><a href="${trackUrl(t)}">${esc(t.title)}</a></h3><p>Made with ${madeWith(t)}</p></div><audio controls preload="metadata" data-soon src="${esc(t.src)}"></audio></div>`;
+
+/* ---- Reviews and music submissions ---- */
+const mailto=(to,subject,body)=>`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+function renderReviews(key,name){
+  const box=$('#reviews'); if(!box)return;
+  const list=(typeof REVIEWS!=='undefined'&&REVIEWS[key])||[];
+  const fmt=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  const body=`Pack: ${name}\nYour first name (as it should appear):\nThe email you bought with:\nPayhip order number (from your receipt):\n\nYour review:\n`;
+  box.innerHTML=`<h2>Reviews</h2>
+  <p class="rv-note">Only people who have bought this pack can leave a review.</p>
+  ${list.length?list.map(r=>`<blockquote class="review"><p>${esc(r.text)}</p><footer>${esc(r.name)}${fmt(r.date)?' · '+fmt(r.date):''}</footer></blockquote>`).join(''):'<p class="rv-empty">No reviews yet. Be the first to review this pack.</p>'}
+  <div class="rv-write"><p>Bought ${esc(name)}? Email us your review from the address you bought with, and include your Payhip order number. We check every review against our orders before adding it.</p>
+  <div class="actions"><a class="btn" href="${mailto(REVIEWS_EMAIL,'Review: '+name,body)}">Write a review</a><span class="soon">or write to <a href="mailto:${REVIEWS_EMAIL}">${REVIEWS_EMAIL}</a></span></div></div>`;
+}
+function fillSubmit(){
+  const b=$('#submitBtn'); if(!b)return;
+  b.href=mailto(SUBMIT_EMAIL,'Music submission','Track title:\nArtist name:\nWhich pack(s) did you use:\nLink to your track (SoundCloud, Dropbox, Google Drive, WeTransfer...):\nLinks you would like us to show (Instagram, Spotify...):\n\nI confirm this is my own music and I am happy for it to be shared on the Malachite site.\n');
+  document.querySelectorAll('[data-submit-email]').forEach(a=>{a.href='mailto:'+SUBMIT_EMAIL;a.textContent=SUBMIT_EMAIL});
+}
