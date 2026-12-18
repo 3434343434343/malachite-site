@@ -29,7 +29,7 @@ section{padding:5.5rem 0}
 .btn.solid{background:var(--mid);color:#fff}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(4,5,4,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(4,5,4,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font:700 1.2rem var(--head);text-decoration:none;color:var(--pale)}
 nav{display:flex;gap:1.6rem;align-items:center}
@@ -198,3 +198,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mute);font-si
 .submit .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 .submit p{margin-bottom:.8rem}
 .rv-write .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+
+/* iPhone notch / status bar: the pinned top bar's colour also fills the strip behind the clock and battery */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:rgba(4,5,4,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:30;pointer-events:none}
+footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
