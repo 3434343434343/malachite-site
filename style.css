@@ -206,3 +206,12 @@ footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
    Safari takes the colour for that area from a solid bar fixed at the very top of the screen.
    It has no height on desktop and on phones without a notch. */
 .status-fill{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+
+/* free packs, serum note, free link */
+.section-intro{color:var(--mute);max-width:56ch;margin:-.6rem 0 1.5rem}
+.free-empty{grid-column:1/-1;padding:1.4rem;border:1px dashed var(--line)}
+.free-empty p{margin:0;color:var(--mute)}
+.pdp .wt-note{color:var(--mute);font-size:.92rem;margin-top:-.2rem}
+.free-link{margin:.5rem 0 0;font-size:.92rem}
+.free-link a{color:var(--glow)}
+.free-link a:hover{color:var(--pale)}

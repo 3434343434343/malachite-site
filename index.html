@@ -105,6 +105,17 @@
     </div>
   </section>
 
+  <section id="free">
+    <div class="wrap">
+      <div class="music-head">
+        <h2>Free demo packs</h2>
+        <a class="btn" href="free.html">See free packs</a>
+      </div>
+      <p class="section-intro">Want to try some of our sounds first? Grab a free pack.</p>
+      <div class="grid" id="freeHome"></div>
+    </div>
+  </section>
+
   <!-- MUSIC SECTION: tracks are listed in tracks.js; audio files go in the audio/ folder -->
   <section id="music">
     <div class="wrap">
@@ -135,6 +146,7 @@
 
 <script src="products.js"></script>
 <script src="tracks.js"></script>
+<script src="free.js"></script>
 <script src="site.js"></script>
 <script>
 /* Clicking the image or name opens that pack's page */
@@ -147,6 +159,7 @@ $('#spotlight').innerHTML=PRODUCTS.filter(p=>p.isNew).map(card).join('');
 Object.keys(CATEGORIES).forEach(c=>$('#panel-'+c).innerHTML=PRODUCTS.filter(p=>p.cat===c).map(card).join(''));
 const shown=TRACKS.filter(t=>t.featured).slice(0,3);
 $('#tracks').innerHTML=(shown.length?shown:TRACKS.slice(0,3)).map(trackRow).join('');
+renderFree('#freeHome',3);
 audioFallbacks(); fillEmails(); $('#storeLink').href=STORE_URL;
 
 document.querySelector('.tabs').addEventListener('click',e=>{

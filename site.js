@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CONTACT_EMAIL='support@malachitesamples.uk';
 const PREVIEW_COUNT=5;
+const SERUM_NOTE='Some presets are built with custom wavetables.'; // shown on Serum preset pack pages
 const REVIEWS_EMAIL='reviews@malachitesamples.uk';  // where buyers send reviews
 const SUBMIT_EMAIL='music@malachitesamples.uk';    // where people send music made with the packs
 const STORE_URL='https://payhip.com/MalachiteSamplesUK'; // your Payhip store, used by the 'multiple packs' links
@@ -47,4 +48,13 @@ function fillSubmit(){
   const b=$('#submitBtn'); if(!b)return;
   b.href=mailto(SUBMIT_EMAIL,'Music submission','Track title:\nArtist name:\nWhich pack(s) did you use:\nLink to your track (SoundCloud, Dropbox, Google Drive, WeTransfer...):\nLinks you would like us to show (Instagram, Spotify...):\n\nI confirm this is my own music and I am happy for it to be shared on the Malachite site.\n');
   document.querySelectorAll('[data-submit-email]').forEach(a=>{a.href='mailto:'+SUBMIT_EMAIL;a.textContent=SUBMIT_EMAIL});
+}
+
+/* ---- Free packs (free.js must be loaded first) ---- */
+const freeButton=f=>f.file?`<a class="btn solid" href="${esc(f.file)}" download>Download</a>`:f.payhip?`<a href="https://payhip.com/b/${esc(f.payhip)}" class="payhip-buy-button" data-theme="grey" data-product="${esc(f.payhip)}">Get it free</a>`:'<span class="soon">Coming soon</span>';
+const freeCard=f=>`<article class="card"><img src="${esc(f.cover||'assets/mal-'+f.img+'.webp')}" alt="" loading="lazy"><div class="body"><span class="tag">Free</span><h3>${esc(f.name)}</h3><p>${esc(f.desc||'')}</p>${f.meta?`<span class="meta">${esc(f.meta)}</span>`:''}<div class="row"><span class="price">Free</span>${freeButton(f)}</div></div></article>`;
+function renderFree(sel,limit){
+  const box=$(sel); if(!box)return;
+  const list=(typeof FREE_PACKS!=='undefined'?FREE_PACKS:[]).slice(0,limit||99);
+  box.innerHTML=list.length?list.map(freeCard).join(''):'<div class="free-empty"><p>Free demo packs are coming soon. Check back shortly.</p></div>';
 }

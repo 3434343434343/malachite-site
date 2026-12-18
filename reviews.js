@@ -20,5 +20,7 @@ const REVIEWS={
     /* {name:'Alex', date:'2026-12-20', text:'What they said about the pack.'}, */
   ],
   'obsidian':[
+  ],
+  'basalt':[
   ]
 };

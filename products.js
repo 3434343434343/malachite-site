@@ -34,5 +34,8 @@ const PRODUCTS=[
     about:'Obsidian is a collection of 50 evolving wavetables, a random selection of sounds that shift, warp and change as you move through them.\n\nSweep the wavetable position for slow, shifting pads, sharp evolving basses, and textures that keep changing. Each one is a starting point, so load it into your synth, automate the position, and see where it goes.',
     inside:['50 evolving wavetables','Instant download after purchase','Each pack can be downloaded 3 times'],
     compat:'WAV wavetables for Serum 2'},
-  {id:'p8',cat:'wavetables',name:'Basalt',desc:'A new wavetable pack.',price:'',img:'06'}
+  {id:'p8',cat:'wavetables',name:'Basalt',desc:'A random selection of 50 evolving wavetables, built to move.',meta:'50 wavetables · Serum 2',price:'£5',img:'06',payhip:'jreXw',
+    about:'Basalt is a collection of 50 evolving wavetables, a random selection of sounds that shift, warp and change as you move through them.\n\nSweep the wavetable position for slow, shifting pads, sharp evolving basses, and textures that keep changing. Each one is a starting point, so load it into your synth, automate the position, and see where it goes.',
+    inside:['50 evolving wavetables','Instant download after purchase','Each pack can be downloaded 3 times'],
+    compat:'WAV wavetables for Serum 2'}
 ];

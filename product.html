@@ -57,10 +57,12 @@ if(!p){
       <span class="tag">${esc(CATEGORIES[p.cat]||'')}</span>
       <h1>${esc(p.name)}</h1>
       ${(p.about||p.desc).split('\n\n').map(t=>`<p class="about">${esc(t)}</p>`).join('')}
+      ${p.cat==='serum'?`<p class=\"about wt-note\">${esc(SERUM_NOTE)}</p>`:''}
       ${p.inside?`<h3 class="inside-h">What's inside</h3><ul class="inside">${p.inside.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
       ${p.compat?`<p class="about"><b>Compatibility:</b> ${esc(p.compat)}</p>`:''}
       <div class="buy">${p.payhip?`<span class="price">${esc(p.price)}</span>`:''}${buy(p)}${p.payhip?`<a class="btn" href="${STORE_URL}" target="_blank" rel="noopener">Buying multiple?</a>`:''}</div>
       ${p.payhip&&!p.inside?'<p class="note">Instant download after purchase. Each pack can be downloaded 3 times.</p>':''}
+      <p class="free-link"><a href="free.html">Want to try some for free?</a></p>
     </div>
   </div>
   <section class="previews">
