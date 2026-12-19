@@ -58,3 +58,55 @@ function renderFree(sel,limit){
   const list=(typeof FREE_PACKS!=='undefined'?FREE_PACKS:[]).slice(0,limit||99);
   box.innerHTML=list.length?list.map(freeCard).join(''):'<div class="free-empty"><p>Free demo packs are coming soon. Check back shortly.</p></div>';
 }
+
+/* ---- Phone menu: the top bar tucks into a small side tab when you scroll; the tab opens a side menu ---- */
+(function(){
+  const hdr=document.querySelector('header'); if(!hdr)return;
+  const root=document.documentElement;
+  const phone=window.matchMedia?window.matchMedia('(max-width:700px),(max-height:480px) and (orientation:landscape)'):{matches:false};
+  const items=[...hdr.querySelectorAll('nav a:not(.btn)')].map(a=>({href:a.getAttribute('href'),text:a.textContent.trim()}));
+  items.splice(2,0,{href:'free.html',text:'Free packs'});            // Shop, Music, Free packs, Support
+  const acct=hdr.querySelector('nav a.btn');
+
+  const tab=document.createElement('button');
+  tab.type='button'; tab.className='menu-tab'; tab.setAttribute('aria-label','Open menu'); tab.setAttribute('aria-expanded','false'); tab.setAttribute('aria-controls','side-menu');
+  tab.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>';
+  const back=document.createElement('div'); back.className='menu-backdrop';
+  const menu=document.createElement('div'); menu.id='side-menu'; menu.className='side-menu'; menu.setAttribute('role','navigation'); menu.setAttribute('aria-label','Menu');
+  menu.innerHTML='<button type="button" class="menu-close" aria-label="Close menu">&times;</button>'
+    +items.map(i=>`<a href="${esc(i.href)}">${esc(i.text)}</a>`).join('')
+    +(acct?`<a class="btn" href="${esc(acct.getAttribute('href'))}">${esc(acct.textContent.trim())}</a>`:'');
+  document.body.append(tab,back,menu);
+  const close=menu.querySelector('.menu-close');
+
+  let open=false, savedY=0;
+  function setOpen(on){
+    if(on===open)return; open=on;
+    if(on){ savedY=window.scrollY||0; document.body.style.top=(-savedY)+'px'; root.classList.add('menu-open'); }
+    else { root.classList.remove('menu-open'); document.body.style.top='';
+           const b=root.style.scrollBehavior; root.style.scrollBehavior='auto'; window.scrollTo(0,savedY); root.style.scrollBehavior=b; }
+    tab.setAttribute('aria-expanded',String(on));
+    if(on) close.focus(); else tab.focus({preventScroll:true});
+  }
+  tab.addEventListener('click',()=>setOpen(true));
+  close.addEventListener('click',()=>setOpen(false));
+  back.addEventListener('click',()=>setOpen(false));
+  menu.addEventListener('click',e=>{ if(e.target.closest('a')){ open=false; root.classList.remove('menu-open'); document.body.style.top=''; const b=root.style.scrollBehavior; root.style.scrollBehavior='auto'; window.scrollTo(0,savedY); root.style.scrollBehavior=b; tab.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown',e=>{
+    if(!open)return;
+    if(e.key==='Escape'){setOpen(false);return}
+    if(e.key==='Tab'){ const f=[...menu.querySelectorAll('button,a')]; const first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()} else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()} }
+  });
+  if(phone.addEventListener)phone.addEventListener('change',()=>{ if(!phone.matches)setOpen(false) });
+
+  /* collapse the top bar after a little scrolling; bring it back at the top of the page */
+  let collapsed=false;
+  function onScroll(){
+    if(open)return;                                   // the page is locked while the menu is open
+    const y=window.scrollY||0;
+    if(!collapsed&&y>80){collapsed=true;root.classList.add('nav-collapsed')}
+    else if(collapsed&&y<20){collapsed=false;root.classList.remove('nav-collapsed')}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
